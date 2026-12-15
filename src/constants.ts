@@ -423,14 +423,6 @@ export const PIPELINE: PipelineItem[] = [
     fueVorhaben: true,
   },
   {
-    id: 'medipen',
-    name: 'MediPen',
-    status: 'beta-soon',
-    field: 'Berichte & Dokumentation',
-    description:
-      'Aus Stichpunkten strukturierte Berichte für Fachteams. Das Sprachmodell läuft lokal — keine Nutzerdaten verlassen den Rechner.',
-  },
-  {
     id: 'rhooptix',
     name: 'RhoOptix',
     status: 'in-development',
@@ -455,7 +447,7 @@ export const LAB_PROJECTS: LabProject[] = [
     id: 'modeforge',
     name: 'ModeForge',
     description: 'Werkzeug zum Entwurf von Laser-Strahlführungen — quelloffen und frei nutzbar.',
-    href: 'https://modeforge.rholabs.de',
+    href: 'https://modeforge.de/',
     context: 'Frei verfügbar, ohne Registrierung',
     tag: 'Open Source',
   },

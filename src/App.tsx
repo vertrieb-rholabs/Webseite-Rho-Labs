@@ -1,6 +1,8 @@
 import type { RouteRecord } from 'vite-react-ssg';
 import Layout from './Layout';
-import LandingPage from './pages/LandingPage';
+import StartPage from './pages/StartPage';
+import BridgePage from './pages/BridgePage';
+import ModeForgePage from './pages/ModeForgePage';
 import ProductPage from './pages/ProductPage';
 import HomePage from './pages/HomePage';
 import EvidencePage from './pages/EvidencePage';
@@ -69,7 +71,13 @@ export const routes: RouteRecord[] = [
     path: '/',
     Component: Layout,
     children: [
-      { index: true, Component: LandingPage },
+      { index: true, Component: StartPage },
+      { path: 'bridge', Component: BridgePage },
+      { path: 'modeforge', Component: ModeForgePage },
+      // Englische Fassungen der zweisprachigen Seiten (hreflang, siehe Seo.tsx).
+      { path: 'en', Component: StartPage },
+      { path: 'en/bridge', Component: BridgePage },
+      { path: 'en/modeforge', Component: ModeForgePage },
       { path: 'kognitives-training', Component: ProductPage },
       { path: 'home', Component: HomePage },
       { path: 'evidenz', Component: EvidencePage },

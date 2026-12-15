@@ -12,39 +12,49 @@
 /* ── Farben und Masse ───────────────────────────────────────────────────── */
 
 :root {
-  --bg: #04070f;
-  --bg-band: #070c17;
-  --surface: #0a0f1c;
-  --surface-video: #060b18;
+  /* Hell seit der Neuausrichtung (Dezember 2026): Papierweiß, Tinte und
+     Rho-Blau wie die Startseite. Die Namen stammen aus der dunklen Fassung;
+     --text-white heißt weiter so, meint aber „hellste Schriftstufe“ = Tinte. */
+  --bg: #ffffff;
+  --bg-band: #f3f5f8;
+  --surface: #ffffff;
+  --surface-video: #0d1726;
 
-  --text: #cbd5e1;
-  --text-bright: #e2e8f0;
-  --text-white: #fff;
-  --text-soft: #f1f5f9;
-  --text-muted: #94a3b8;
-  --text-card: #8b9bb0;
-  --text-dim: #64748b;
-  --text-faint: #475569;
+  --text: #3f4b5c;
+  --text-bright: #1e2a3b;
+  --text-white: #0d1726;
+  --text-soft: #1e2a3b;
+  --text-muted: #556073;
+  --text-card: #46526a;
+  --text-dim: #5f6a7c;
+  --text-faint: #6a7487;
 
-  --cyan: #22d3ee;
-  --cyan-light: #67e8f9;
-  --purple: #bd00ff;
-  --purple-soft: #c084fc;
-  --purple-light: #d8b4fe;
-  --amber: #f59e0b;
-  --amber-light: #fbbf24;
+  --cyan: #1645b8;
+  --cyan-light: #10368f;
+  --purple: #6d28d9;
+  --purple-soft: #7c3aed;
+  --purple-light: #6d28d9;
+  --amber: #b45309;
+  --amber-light: #92400e;
 
-  --line: rgba(255, 255, 255, 0.07);
-  --line-2: rgba(255, 255, 255, 0.08);
-  --line-3: rgba(255, 255, 255, 0.09);
-  --line-4: rgba(255, 255, 255, 0.12);
+  --line: rgba(13, 23, 38, 0.1);
+  --line-2: rgba(13, 23, 38, 0.12);
+  --line-3: rgba(13, 23, 38, 0.14);
+  --line-4: rgba(13, 23, 38, 0.2);
 
-  --font-display: Outfit, ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Archivo', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
 
   --shell: 1200px;
   --gutter: 24px;
+}
+
+/* Zweisprachige Bausteine (Kopf, Fuß, Start, Bridge): sichtbar ist die Sprache
+   am <html>-Element. Steht hier global, damit sie auf jeder Seite gilt. */
+:root[data-lang='de'] [lang='en']:not(html),
+:root[data-lang='en'] [lang='de']:not(html) {
+  display: none !important;
 }
 
 /* ── Grundlage ──────────────────────────────────────────────────────────── */
@@ -115,8 +125,8 @@ textarea {
 }
 
 ::selection {
-  background: #00f2ff;
-  color: #020617;
+  background: #1645b8;
+  color: #ffffff;
 }
 
 /* Sichtbarer Fokus fuer Tastaturbedienung — ohne Mausklick-Ringe. */
@@ -135,7 +145,7 @@ textarea {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #c6ced9;
   border-radius: 3px;
 }
 
@@ -250,25 +260,31 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 70;
-  background: rgba(4, 7, 15, 0.88);
-  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid var(--line);
 }
 
 .masthead__inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 28px;
   max-width: var(--shell);
+  min-height: 72px;
   margin: 0 auto;
-  padding: 14px var(--gutter);
+  padding: 0 var(--gutter);
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
+  color: var(--text-white);
+}
+
+.brand:hover {
+  color: var(--text-white);
 }
 
 .brand img {
@@ -279,38 +295,68 @@ textarea {
 
 .brand__word {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 18px;
+  font-weight: 680;
+  font-stretch: 115%;
+  font-size: 1.2rem;
   color: var(--text-white);
-  letter-spacing: -0.02em;
-}
-
-.brand__word span {
-  color: var(--cyan);
+  letter-spacing: -0.01em;
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+  margin-left: auto;
 }
 
 .nav__link {
-  font-size: 14px;
+  font-size: 0.95rem;
   font-weight: 500;
-  color: var(--text-muted);
-  padding: 8px 12px;
-  border-radius: 8px;
-  transition: color 0.2s, background 0.2s;
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 6px;
+  transition: color 0.15s;
 }
 
 .nav__link:hover {
   color: var(--text-white);
-  background: rgba(189, 0, 255, 0.14);
 }
 
 .nav__link[aria-current='page'] {
   color: var(--text-white);
+  font-weight: 600;
+}
+
+.nav .btn {
+  margin-left: 12px;
+}
+
+/* Sprachumschalter (nur auf den zweisprachigen Seiten). */
+.lang {
+  display: flex;
+  gap: 2px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.lang a {
+  all: unset;
+  cursor: pointer;
+  padding: 6px;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+}
+
+/* Die Markierung folgt der Sprache am <html>-Element, die die Adresse setzt (/en/ = englisch). */
+:root[data-lang='de'] .lang a[data-l='de'],
+:root[data-lang='en'] .lang a[data-l='en'] {
+  color: var(--text-white);
+  border-bottom-color: var(--cyan);
+}
+
+.lang a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
 }
 
 .nav__burger {
@@ -319,9 +365,10 @@ textarea {
   justify-content: center;
   width: 42px;
   height: 42px;
+  margin-left: auto;
   border: 1px solid var(--line-3);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  background: transparent;
   color: var(--text-bright);
   cursor: pointer;
 }
@@ -330,13 +377,62 @@ textarea {
   display: none;
 }
 
-@media (max-width: 900px) {
+/* Unternavigation Kognitives Training: auf dessen Seiten unter der
+   Kopfzeile, damit Kauf, Demo und Android dort auffindbar bleiben. */
+.subnav {
+  border-top: 1px solid var(--line);
+  background: var(--bg-band);
+}
+
+.subnav__inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: 6px var(--gutter);
+}
+
+.subnav__titel {
+  font-weight: 650;
+  font-size: 0.92rem;
+  color: var(--text-white);
+  white-space: nowrap;
+}
+
+.subnav__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.subnav .nav__link {
+  font-size: 0.9rem;
+  padding: 6px 9px;
+}
+
+.subnav__cta {
+  margin-left: auto;
+  font-size: 0.9rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+@media (max-width: 1060px) {
   .nav {
     display: none;
   }
 
   .nav__burger {
     display: flex;
+  }
+
+  .lang {
+    margin-left: auto;
+  }
+
+  .lang + .nav__burger {
+    margin-left: 8px;
   }
 
   .nav__drawer {
@@ -350,12 +446,35 @@ textarea {
 
   .nav__drawer .nav__link {
     padding: 12px 10px;
-    font-size: 15px;
+    font-size: 1rem;
   }
 
   .nav__drawer .btn {
     margin-top: 8px;
     justify-content: center;
+  }
+
+  .subnav__inner {
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    padding: 6px var(--gutter) 4px;
+  }
+
+  .subnav__links {
+    order: 3;
+    flex: 1 0 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -9px;
+  }
+
+  .subnav__links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .subnav__links .nav__link {
+    white-space: nowrap;
   }
 }
 
@@ -366,46 +485,42 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: 9px;
-  padding: 15px 26px;
-  border: 0;
-  border-radius: 9999px;
+  padding: 13px 22px;
+  border: 1px solid transparent;
+  border-radius: 6px;
   font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
-  transition: box-shadow 0.3s, transform 0.3s, background 0.3s, border-color 0.3s,
-    color 0.3s;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
 .btn--primary {
   background: var(--cyan);
-  color: var(--bg);
+  color: #ffffff;
 }
 
 .btn--primary:hover {
-  color: var(--bg);
-  box-shadow: 0 0 30px rgba(34, 211, 238, 0.5);
-  transform: translateY(-2px);
+  background: var(--cyan-light);
+  color: #ffffff;
 }
 
 .btn--ghost {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--line-4);
-  color: var(--text-bright);
-  font-weight: 600;
+  background: transparent;
+  border-color: var(--line-4);
+  color: var(--text-white);
 }
 
 .btn--ghost:hover {
   color: var(--text-white);
-  background: rgba(189, 0, 255, 0.18);
-  border-color: rgba(189, 0, 255, 0.55);
-  box-shadow: 0 0 24px rgba(189, 0, 255, 0.28);
+  border-color: var(--text-white);
 }
 
 .btn--sm {
-  padding: 10px 18px;
-  font-size: 14px;
+  padding: 10px 16px;
+  font-size: 0.92rem;
 }
 
 .btn-row {
@@ -439,8 +554,8 @@ textarea {
   gap: 9px;
   padding: 6px 14px;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(13, 23, 38, 0.1);
+  background: rgba(13, 23, 38, 0.03);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -457,7 +572,7 @@ textarea {
 
 .mark {
   color: var(--text-soft);
-  background: linear-gradient(transparent 64%, rgba(189, 0, 255, 0.34) 64%);
+  background: linear-gradient(transparent 64%, rgba(22, 69, 184, 0.34) 64%);
   padding: 0 2px;
 }
 
@@ -523,7 +638,7 @@ textarea {
   transform: translateX(-50%);
   background: radial-gradient(
     ellipse at center,
-    rgba(34, 211, 238, 0.16),
+    rgba(22, 69, 184, 0.16),
     transparent 68%
   );
   filter: blur(30px);
@@ -578,23 +693,7 @@ textarea {
   color: var(--cyan);
 }
 
-@supports (-webkit-background-clip: text) or (background-clip: text) {
-  .grad {
-    color: transparent;
-    background-image: linear-gradient(
-      100deg,
-      #22d3ee 0%,
-      #f1f5f9 52%,
-      #bd00ff 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-  }
-
-  .grad--duo {
-    background-image: linear-gradient(100deg, #22d3ee, #bd00ff);
-  }
-}
+/* Keine Verlaufsschrift mehr: Hervorhebung nur in Rho-Blau. */
 
 /* Wanderndes Gitternetz im Hintergrund. */
 .mesh {
@@ -637,7 +736,7 @@ textarea {
 }
 
 .card--plain {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(13, 23, 38, 0.03);
 }
 
 .card--flow {
@@ -654,8 +753,8 @@ textarea {
   padding: 1px;
   background: radial-gradient(
     200px circle at var(--mx, 50%) var(--my, 0%),
-    rgba(189, 0, 255, 0.55),
-    rgba(34, 211, 238, 0.18) 45%,
+    rgba(22, 69, 184, 0.55),
+    rgba(22, 69, 184, 0.18) 45%,
     transparent 68%
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -678,28 +777,28 @@ textarea {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(34, 211, 238, 0.42),
-    rgba(189, 0, 255, 0.38),
+    rgba(22, 69, 184, 0.42),
+    rgba(22, 69, 184, 0.38),
     transparent
   );
   pointer-events: none;
 }
 
 .card--hover-purple:hover {
-  border-color: rgba(189, 0, 255, 0.45);
-  box-shadow: 0 0 34px -8px rgba(189, 0, 255, 0.35);
+  border-color: rgba(22, 69, 184, 0.45);
+  box-shadow: 0 0 34px -8px rgba(22, 69, 184, 0.35);
   transform: translateY(-3px);
 }
 
 .card--hover-cyan:hover {
-  border-color: rgba(34, 211, 238, 0.4);
-  box-shadow: 0 0 30px -10px rgba(34, 211, 238, 0.38);
+  border-color: rgba(22, 69, 184, 0.4);
+  box-shadow: 0 0 30px -10px rgba(22, 69, 184, 0.38);
 }
 
 .card--link:hover {
-  border-color: rgba(189, 0, 255, 0.5);
-  background: rgba(189, 0, 255, 0.06);
-  box-shadow: 0 0 34px -10px rgba(189, 0, 255, 0.4);
+  border-color: rgba(22, 69, 184, 0.5);
+  background: rgba(22, 69, 184, 0.06);
+  box-shadow: 0 0 34px -10px rgba(22, 69, 184, 0.4);
 }
 
 .card__title {
@@ -794,8 +893,8 @@ textarea {
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: rgba(34, 211, 238, 0.09);
-  border: 1px solid rgba(34, 211, 238, 0.2);
+  background: rgba(22, 69, 184, 0.09);
+  border: 1px solid rgba(22, 69, 184, 0.2);
   color: var(--cyan);
   flex-shrink: 0;
 }
@@ -807,7 +906,7 @@ textarea {
 }
 
 .icon-box--purple {
-  background: rgba(192, 132, 252, 0.1);
+  background: rgba(109, 40, 217, 0.1);
   border-color: transparent;
   color: var(--purple-soft);
 }
@@ -836,7 +935,7 @@ textarea {
 .showcase {
   border: 1px solid var(--line-3);
   border-radius: 26px;
-  background: linear-gradient(150deg, #0b1121 0%, #080d1a 100%);
+  background: linear-gradient(150deg, #f3f5f8 0%, #e9edf2 100%);
   overflow: hidden;
 }
 
@@ -873,7 +972,7 @@ textarea {
 .tag {
   padding: 6px 12px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(13, 23, 38, 0.04);
   border: 1px solid var(--line-3);
   font-size: 12.5px;
   color: var(--text);
@@ -922,22 +1021,22 @@ textarea {
 }
 
 .badge--available {
-  background: rgba(34, 211, 238, 0.13);
+  background: rgba(22, 69, 184, 0.13);
   color: var(--cyan-light);
 }
 
 .badge--beta {
-  background: rgba(192, 132, 252, 0.13);
+  background: rgba(109, 40, 217, 0.13);
   color: var(--purple-soft);
 }
 
 .badge--dev {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(13, 23, 38, 0.06);
   color: var(--text-muted);
 }
 
 .badge--lab {
-  background: rgba(192, 132, 252, 0.1);
+  background: rgba(109, 40, 217, 0.1);
   color: var(--purple-soft);
 }
 
@@ -963,10 +1062,10 @@ textarea {
   position: relative;
   border-radius: 20px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(13, 23, 38, 0.1);
   background: var(--surface-video);
   aspect-ratio: 16 / 9;
-  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 40px 80px -40px rgba(13, 23, 38, 0.35);
 }
 
 .trailer video {
@@ -1004,13 +1103,13 @@ textarea {
   border-radius: 9999px;
   background: var(--cyan);
   color: var(--bg);
-  box-shadow: 0 12px 40px rgba(34, 211, 238, 0.35);
+  box-shadow: 0 12px 40px rgba(22, 69, 184, 0.35);
   transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .trailer__cover:hover .trailer__play {
   transform: scale(1.06);
-  box-shadow: 0 12px 50px rgba(34, 211, 238, 0.55);
+  box-shadow: 0 12px 50px rgba(22, 69, 184, 0.55);
 }
 
 .trailer__label {
@@ -1025,7 +1124,7 @@ textarea {
 .shot {
   border-radius: 18px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(13, 23, 38, 0.1);
   background: #f8fafc;
 }
 
@@ -1058,7 +1157,7 @@ textarea {
   width: 9px;
   height: 9px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(13, 23, 38, 0.16);
 }
 
 .shot__name {
@@ -1116,7 +1215,7 @@ textarea {
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(13, 23, 38, 0.03);
   color: var(--text-muted);
   border: 1px solid var(--line-3);
   transition: background 0.2s, color 0.2s, border-color 0.2s;
@@ -1124,13 +1223,13 @@ textarea {
 
 .filter:hover {
   color: var(--text-bright);
-  border-color: rgba(34, 211, 238, 0.25);
+  border-color: rgba(22, 69, 184, 0.25);
 }
 
 .filter[aria-pressed='true'] {
-  background: rgba(34, 211, 238, 0.14);
+  background: rgba(22, 69, 184, 0.14);
   color: var(--cyan-light);
-  border-color: rgba(34, 211, 238, 0.4);
+  border-color: rgba(22, 69, 184, 0.4);
 }
 
 .game {
@@ -1146,8 +1245,8 @@ textarea {
 }
 
 .game:hover {
-  border-color: rgba(34, 211, 238, 0.4);
-  box-shadow: 0 0 28px -10px rgba(34, 211, 238, 0.4);
+  border-color: rgba(22, 69, 184, 0.4);
+  box-shadow: 0 0 28px -10px rgba(22, 69, 184, 0.4);
 }
 
 .game__head {
@@ -1227,8 +1326,8 @@ textarea {
 .callout {
   padding: 18px;
   border-radius: 12px;
-  background: rgba(245, 158, 11, 0.05);
-  border: 1px solid rgba(245, 158, 11, 0.16);
+  background: rgba(180, 83, 9, 0.05);
+  border: 1px solid rgba(180, 83, 9, 0.16);
 }
 
 .callout h4 {
@@ -1288,7 +1387,7 @@ textarea {
 .info-card {
   padding: 22px 26px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(13, 23, 38, 0.03);
   border: 1px solid var(--line-2);
 }
 
@@ -1300,8 +1399,8 @@ textarea {
 }
 
 .info-card--cyan {
-  background: rgba(34, 211, 238, 0.05);
-  border-color: rgba(34, 211, 238, 0.18);
+  background: rgba(22, 69, 184, 0.05);
+  border-color: rgba(22, 69, 184, 0.18);
   padding: 26px;
 }
 
@@ -1318,8 +1417,8 @@ textarea {
 .info-card--purple {
   padding: 30px;
   border-radius: 18px;
-  background: rgba(192, 132, 252, 0.06);
-  border-color: rgba(192, 132, 252, 0.2);
+  background: rgba(109, 40, 217, 0.06);
+  border-color: rgba(109, 40, 217, 0.2);
 }
 
 .info-card--purple h3 {
@@ -1341,7 +1440,7 @@ textarea {
   align-items: flex-start;
   padding: 30px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(13, 23, 38, 0.03);
   border: 1px solid var(--line-2);
 }
 
@@ -1378,8 +1477,8 @@ textarea {
 }
 
 .plan--featured {
-  background: linear-gradient(160deg, #0e1a2c 0%, #0a0f1c 100%);
-  border-color: rgba(34, 211, 238, 0.35);
+  background: linear-gradient(160deg, #eef3fc 0%, #ffffff 100%);
+  border-color: rgba(22, 69, 184, 0.35);
 }
 
 .plan__head {
@@ -1448,7 +1547,7 @@ textarea {
   border-radius: 10px;
   font-size: 14px;
   font-weight: 700;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(13, 23, 38, 0.07);
   color: var(--text-bright);
   transition: filter 0.3s, box-shadow 0.3s;
 }
@@ -1465,7 +1564,7 @@ textarea {
 
 .plan__cta--primary:hover {
   color: var(--bg);
-  box-shadow: 0 0 26px rgba(34, 211, 238, 0.45);
+  box-shadow: 0 0 26px rgba(22, 69, 184, 0.45);
 }
 
 .plan__paypal {
@@ -1482,9 +1581,9 @@ textarea {
 }
 
 .plan__paypal:hover {
-  border-color: rgba(189, 0, 255, 0.5);
+  border-color: rgba(22, 69, 184, 0.5);
   color: var(--purple-light);
-  background: rgba(189, 0, 255, 0.08);
+  background: rgba(22, 69, 184, 0.08);
 }
 
 .price-note {
@@ -1529,8 +1628,8 @@ textarea {
 .form-card {
   padding: clamp(26px, 3.5vw, 38px);
   border-radius: 20px;
-  background: linear-gradient(160deg, #0d1526 0%, #0a0f1c 100%);
-  border: 1px solid rgba(34, 211, 238, 0.28);
+  background: #ffffff;
+  border: 1px solid rgba(22, 69, 184, 0.28);
 }
 
 .form-card h2 {
@@ -1571,8 +1670,8 @@ textarea {
   width: 100%;
   padding: 13px 15px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(13, 23, 38, 0.04);
+  border: 1px solid rgba(13, 23, 38, 0.14);
   color: var(--text-white);
   font-size: 15px;
   transition: border-color 0.2s, background 0.2s;
@@ -1597,7 +1696,7 @@ textarea {
 
 .field input:hover,
 .field textarea:hover {
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(13, 23, 38, 0.22);
 }
 
 /* Honigtopf: aus dem Sichtfeld geschoben, nicht display:none — sonst
@@ -1625,8 +1724,8 @@ textarea {
 .consent--optional {
   padding: 14px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px dashed rgba(255, 255, 255, 0.14);
+  background: rgba(13, 23, 38, 0.03);
+  border: 1px dashed rgba(13, 23, 38, 0.14);
 }
 
 .consent__aside {
@@ -1662,7 +1761,7 @@ textarea {
 }
 
 .form__submit:hover {
-  box-shadow: 0 0 30px rgba(34, 211, 238, 0.5);
+  box-shadow: 0 0 30px rgba(22, 69, 184, 0.5);
 }
 
 /* Gesperrt, solange die Preisprüfung läuft. Sonst sieht der Knopf weiter
@@ -1690,8 +1789,8 @@ textarea {
   margin-bottom: 24px;
   padding: 14px 16px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(13, 23, 38, 0.04);
+  border: 1px solid rgba(13, 23, 38, 0.18);
 }
 
 .bestellrahmen p {
@@ -1708,8 +1807,8 @@ textarea {
   gap: 10px;
   padding: 16px 18px;
   border-radius: 12px;
-  background: rgba(34, 211, 238, 0.08);
-  border: 1px solid rgba(34, 211, 238, 0.55);
+  background: rgba(22, 69, 184, 0.08);
+  border: 1px solid rgba(22, 69, 184, 0.55);
 }
 
 .pflichtblock p,
@@ -1810,12 +1909,12 @@ textarea {
 }
 
 .icon-round--cyan {
-  background: rgba(34, 211, 238, 0.12);
+  background: rgba(22, 69, 184, 0.12);
   color: var(--cyan-light);
 }
 
 .icon-round--amber {
-  background: rgba(245, 158, 11, 0.12);
+  background: rgba(180, 83, 9, 0.12);
   color: var(--amber-light);
 }
 
@@ -1872,7 +1971,7 @@ textarea {
   margin: 0;
   padding: 12px 16px;
   border-left: 3px solid var(--cyan);
-  background: rgba(34, 211, 238, 0.05);
+  background: rgba(22, 69, 184, 0.05);
 }
 
 .legal-block blockquote p {
@@ -1958,8 +2057,8 @@ textarea {
 .evidenz__offen {
   padding: 14px 16px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px dashed rgba(255, 255, 255, 0.12);
+  background: rgba(13, 23, 38, 0.03);
+  border: 1px dashed rgba(13, 23, 38, 0.12);
   font-size: 14.5px;
   color: var(--text-muted);
 }
@@ -1993,7 +2092,7 @@ textarea {
 
 .closer {
   border-top: 1px solid var(--line);
-  background: linear-gradient(180deg, #070c17 0%, #04070f 100%);
+  background: linear-gradient(180deg, #f3f5f8 0%, #ffffff 100%);
 }
 
 .closer__inner {
@@ -2194,15 +2293,15 @@ textarea {
   height: 36px;
   border-radius: 9px;
   border: 1px solid var(--line-3);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(13, 23, 38, 0.03);
   color: var(--text-muted);
   transition: color 0.2s, border-color 0.2s, background 0.2s;
 }
 
 .footer__profil:hover {
   color: var(--text-white);
-  border-color: rgba(34, 211, 238, 0.4);
-  background: rgba(34, 211, 238, 0.08);
+  border-color: rgba(22, 69, 184, 0.4);
+  background: rgba(22, 69, 184, 0.08);
 }
 
 .footer__siegel {
@@ -2229,7 +2328,7 @@ textarea {
 }
 
 .footer h4 {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.18em;
@@ -2277,7 +2376,7 @@ textarea {
 .footer__widerruf {
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(13, 23, 38, 0.08);
 }
 
 /* Der sichtbare Hinweis auf die Widerrufsfunktion auf den Kaufseiten
@@ -2303,7 +2402,7 @@ textarea {
 }
 
 .footer__bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(13, 23, 38, 0.06);
   padding-top: 26px;
   display: flex;
   flex-wrap: wrap;
@@ -2316,8 +2415,8 @@ textarea {
 
 .footer__stamp {
   padding: 4px 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(13, 23, 38, 0.04);
+  border: 1px solid rgba(13, 23, 38, 0.1);
   border-radius: 6px;
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -2374,7 +2473,7 @@ textarea {
 .field select:focus-visible,
 .field textarea:focus-visible {
   border-color: var(--cyan);
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: rgba(13, 23, 38, 0.06);
 }
 
 /* Auswahlfeld: ohne Systemdarstellung, mit eigenem Pfeil. Solange noch nichts
@@ -2383,8 +2482,8 @@ textarea {
   width: 100%;
   padding: 13px 44px 13px 15px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(13, 23, 38, 0.14);
+  background-color: rgba(13, 23, 38, 0.04);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 5l4.5 4.5L11.5 5' fill='none' stroke='%2394a3b8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 16px center;
@@ -2398,7 +2497,7 @@ textarea {
 }
 
 .field select:hover {
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(13, 23, 38, 0.22);
 }
 
 .field select:invalid {
@@ -2406,7 +2505,7 @@ textarea {
 }
 
 .field select option {
-  background: #0a0f1c;
+  background: #ffffff;
   color: var(--text-bright);
 }
 
@@ -2431,8 +2530,8 @@ textarea {
   height: 20px;
   margin: 1px 0 0;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(13, 23, 38, 0.3);
+  background: rgba(13, 23, 38, 0.04);
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s;
 }
@@ -2456,7 +2555,7 @@ textarea {
 }
 
 .check input:hover {
-  border-color: rgba(34, 211, 238, 0.7);
+  border-color: rgba(22, 69, 184, 0.7);
 }
 
 .check input:focus-visible {
@@ -2498,14 +2597,14 @@ textarea {
 
 .faq details {
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(13, 23, 38, 0.03);
   border: 1px solid var(--line-2);
   transition: border-color 0.2s, background 0.2s;
 }
 
 .faq details[open] {
-  border-color: rgba(34, 211, 238, 0.28);
-  background: rgba(34, 211, 238, 0.04);
+  border-color: rgba(22, 69, 184, 0.28);
+  background: rgba(22, 69, 184, 0.04);
 }
 
 .faq summary {
@@ -2626,8 +2725,8 @@ textarea {
   margin: 0 0 20px;
   padding: 22px 24px;
   border-radius: 16px;
-  background: rgba(34, 211, 238, 0.05);
-  border: 1px solid rgba(34, 211, 238, 0.2);
+  background: rgba(22, 69, 184, 0.05);
+  border: 1px solid rgba(22, 69, 184, 0.2);
 }
 
 .angebot dt {
@@ -2660,8 +2759,8 @@ textarea {
 
 .legal-block--anhang {
   border-style: dashed;
-  border-color: rgba(34, 211, 238, 0.28);
-  background: rgba(34, 211, 238, 0.03);
+  border-color: rgba(22, 69, 184, 0.28);
+  background: rgba(22, 69, 184, 0.03);
 }
 
 /* In den zentrierten Auskunftsseiten steht die Meldung linksbuendig. */
@@ -2697,4 +2796,23 @@ p.pilot-hinweis a {
   margin: 22px 0 0;
   padding-top: 0;
   border-top: 0;
+}
+
+
+/* ── Helle Fassung: Feinschliff (Dezember 2026) ─────────────────────────────
+   Was die dunkle Fassung nur auf dunklem Grund brauchte: Körnung und
+   Leuchtschein entfallen, die Kopfzeile wird weiß mit feiner Linie. */
+.grain {
+  display: none;
+}
+
+.hero__glow {
+  opacity: 0.5;
+}
+
+.footer__marken {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
 }

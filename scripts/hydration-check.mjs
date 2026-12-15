@@ -16,6 +16,11 @@ const EDGE = browserPfad();
 const BASE = process.argv[2] || 'http://localhost:5173';
 const ROUTES = [
   '/',
+  '/bridge/',
+  '/modeforge/',
+  '/en/',
+  '/en/bridge/',
+  '/en/modeforge/',
   '/kognitives-training/',
   '/home/',
   '/evidenz/',

@@ -869,7 +869,12 @@ test('P18 — Navigation: „Hintergrund" statt „Evidenz", die Route bleibt /e
   const nav = quelle('src/components/Navbar.tsx');
   assert.match(nav, /\{ to: '\/evidenz\/', label: 'Hintergrund' \}/);
   assert.doesNotMatch(nav, /label: 'Evidenz'/);
-  for (const rel of ['index.html', path.join('pilotpartner', 'index.html'), path.join('evidenz', 'index.html')]) {
+  // Seit der Neuausrichtung (14.12.2026, Entscheidung des Inhabers) steht
+  // Kognitives Training nicht mehr in der Hauptnavigation, sondern in einer
+  // eigenen Unternavigation auf seinen Seiten. Dort muss „Hintergrund" stehen;
+  // die Startseite führt den Punkt nicht mehr.
+  assert.doesNotMatch(seite('index.html'), /<a [^>]*class="nav__link[^"]*" href="\/evidenz\/"[^>]*>Evidenz<\/a>/);
+  for (const rel of [path.join('kognitives-training', 'index.html'), path.join('pilotpartner', 'index.html'), path.join('evidenz', 'index.html')]) {
     const html = seite(rel);
     assert.match(html, /<a [^>]*class="nav__link[^"]*" href="\/evidenz\/"[^>]*>Hintergrund<\/a>/, `${rel}: Menüpunkt „Hintergrund" fehlt.`);
     assert.doesNotMatch(html, /<a [^>]*class="nav__link[^"]*" href="\/evidenz\/"[^>]*>Evidenz<\/a>/, `${rel}: Menüpunkt heißt noch „Evidenz".`);

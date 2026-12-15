@@ -25,6 +25,28 @@ const ERWARTET = [
   'public/bilder/app-vorfuehrung-auftrag.webp',
   'public/bilder/app-vorfuehrung-bildpaare.webp',
   'public/bilder/bsfz-siegel-2026.svg',
+  // Neuausrichtung Dezember 2026: Startseite und Bridge-Seite
+  'public/bilder/bridge-konsole.webp',
+  'public/bilder/bridge-konsole-800.webp',
+  'public/bilder/modeforge-workbench-800.webp',
+  'public/bilder/modeforge-strahlengang-800.webp',
+  'public/bilder/modeforge-workbench.webp',
+  'public/media/bridge-kurzfilm.mp4',
+  'public/media/bridge-kurzfilm-poster.webp',
+  'public/media/bridge-kurzfilm-en.mp4',
+  'public/media/bridge-kurzfilm-en-poster.webp',
+  'public/media/og-bridge.jpg',
+  'public/media/og-start.jpg',
+  // ModeForge-Seite (Dezember 2026): echte Werkbank-Bilder, Testbilder der Prüfsuite
+  'public/bilder/modeforge-strahlengang.webp',
+  'public/bilder/modeforge-optimierer.webp',
+  'public/bilder/modeforge-freigabe-ja.webp',
+  'public/bilder/modeforge-freigabe-nein.webp',
+  'public/bilder/modeforge-zwei-flecken.webp',
+  'public/bilder/modeforge-kaustik-gruende.webp',
+  'public/media/og-modeforge.jpg',
+  'public/media/modeforge-trailer.mp4',
+  'public/media/modeforge-trailer-poster.webp',
 ];
 
 /** Bildmasse aus dem Dateikopf, ohne zusaetzliche Abhaengigkeit. */

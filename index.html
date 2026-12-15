@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-lang="de">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#04070f" />
+    <meta name="theme-color" content="#ffffff" />
     <!--
       Titel und Beschreibung setzt jede Seite selbst über <Seo>; hier stünden
       sie sonst ein zweites Mal im ausgelieferten HTML.
@@ -14,22 +14,20 @@
       Schriften liegen unter /fonts und werden von der eigenen Domain geladen.
       Kein Google-Fonts-CDN: die Datenschutzerklärung nennt keinen solchen
       Empfänger, und beim Abruf würde die IP-Adresse des Besuchers dorthin
-      übertragen. Die beiden Schnitte im ersten Bildschirm werden vorgeladen.
+      übertragen. Die Hausschrift wird vorgeladen.
     -->
-    <link
-      rel="preload"
-      href="/fonts/outfit-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/dmsans-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <!--
+      Sprache vor dem ersten Zeichnen setzen: Seiten unter /en/ sind englisch,
+      alle anderen deutsch (siehe src/sprache.ts).
+    -->
+    <script>
+      (function () {
+        var r = document.documentElement, l = /^\/en(\/|$)/.test(location.pathname) ? 'en' : 'de';
+        r.setAttribute('data-lang', l);
+        r.lang = l;
+      })();
+    </script>
     <script type="module" crossorigin src="/src/index.tsx"></script>
   </head>
   <body>

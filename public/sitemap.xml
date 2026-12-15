@@ -4,12 +4,92 @@
   Die drei /demo/- und die drei /kauf/-Bestätigungsseiten und die 404 tragen
   noindex und fehlen hier bewusst.
 -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://rholabs.de/</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rholabs.de/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://rholabs.de/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rholabs.de/" />
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://rholabs.de/bridge/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rholabs.de/bridge/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://rholabs.de/en/bridge/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rholabs.de/bridge/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://rholabs.de/media/bridge-kurzfilm-poster.webp</video:thumbnail_loc>
+      <video:title>Was ist die Agent Worker Bridge?</video:title>
+      <video:description>Kurzfilm: Ihr KI-Assistent leitet ein Team aus Modellen verschiedener Hersteller und lokalen Modellen.</video:description>
+      <video:content_loc>https://rholabs.de/media/bridge-kurzfilm.mp4</video:content_loc>
+      <video:duration>83</video:duration>
+      <video:publication_date>2026-12-15</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://rholabs.de/modeforge/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rholabs.de/modeforge/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://rholabs.de/en/modeforge/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rholabs.de/modeforge/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://rholabs.de/media/modeforge-trailer-poster.webp</video:thumbnail_loc>
+      <video:title>ModeForge: Kaustik-Messung (Video auf Englisch)</video:title>
+      <video:description>Kaustik-Messung mit ModeForge (Englisch mit Untertiteln): Kamerabilder, Kaustik-Fit mit Unsicherheit, Rückrechnung hinter der Messlinse und Prüfung der Blenden.</video:description>
+      <video:content_loc>https://rholabs.de/media/modeforge-trailer.mp4</video:content_loc>
+      <video:duration>112</video:duration>
+      <video:publication_date>2026-12-15</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://rholabs.de/en/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rholabs.de/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://rholabs.de/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rholabs.de/" />
+  </url>
+  <url>
+    <loc>https://rholabs.de/en/bridge/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rholabs.de/bridge/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://rholabs.de/en/bridge/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rholabs.de/bridge/" />
+    <video:video>
+      <video:thumbnail_loc>https://rholabs.de/media/bridge-kurzfilm-en-poster.webp</video:thumbnail_loc>
+      <video:title>What is the Agent Worker Bridge?</video:title>
+      <video:description>Short film: your AI assistant leads a team of models from different vendors and local models.</video:description>
+      <video:content_loc>https://rholabs.de/media/bridge-kurzfilm-en.mp4</video:content_loc>
+      <video:duration>92</video:duration>
+      <video:publication_date>2026-12-15</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://rholabs.de/en/modeforge/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rholabs.de/modeforge/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://rholabs.de/en/modeforge/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rholabs.de/modeforge/" />
+    <video:video>
+      <video:thumbnail_loc>https://rholabs.de/media/modeforge-trailer-poster.webp</video:thumbnail_loc>
+      <video:title>ModeForge: Caustic measurement</video:title>
+      <video:description>Caustic measurement with ModeForge: camera images, caustic fit with uncertainty, back-calculation behind the measurement lens and aperture checks.</video:description>
+      <video:content_loc>https://rholabs.de/media/modeforge-trailer.mp4</video:content_loc>
+      <video:duration>112</video:duration>
+      <video:publication_date>2026-12-15</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://rholabs.de/kognitives-training/</loc>

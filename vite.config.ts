@@ -11,6 +11,11 @@ import { } from 'vite-react-ssg';
 // der Bestaetigungsklick oder der Rueckweg der Zahlung in den 404.
 const ROUTES = [
   '/',
+  '/bridge',
+  '/modeforge',
+  '/en',
+  '/en/bridge',
+  '/en/modeforge',
   '/kognitives-training',
   '/home',
   '/evidenz',

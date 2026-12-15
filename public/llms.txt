@@ -1,0 +1,27 @@
+# Rho-Labs
+
+> Rho-Labs (Wutha-Farnroda, Thuringia, Germany) builds software for science and AI: the Agent Worker Bridge for teams of AI coding agents, RhoCoat for optical coating design, and ModeForge for measuring and propagating laser beams. The main pages exist in German and English (English under https://rholabs.de/en/). Contact: info@rholabs.de
+
+## Products
+
+- [Agent Worker Bridge](https://rholabs.de/en/bridge/) (German: https://rholabs.de/bridge/): An extension for Claude Code and Codex, connected via MCP (Model Context Protocol). Your AI assistant becomes the lead of a team of models from different vendors (DeepSeek, OpenAI, Anthropic) and local models on your own graphics card. Work packages run in parallel, each in its own working copy, with tests; a model from another vendor reviews finished packages. When a package gets stuck, the manager escalates from a single job to a test loop, a debate and a council. Per project you set budgets and the allowed models; the Bridge Console keeps billed, estimated and hypothetical costs apart. There is no extra AI subscription: you use your own provider API keys and pay the providers directly, per use. Nothing is merged without your approval. Status: early access on request. Short film on the page (1:23 German, 1:32 English); a detailed walkthrough is shown in personal demos.
+- [ModeForge](https://rholabs.de/en/modeforge/) (German: https://rholabs.de/modeforge/): Laser beam measurement and beam propagation in the browser, running locally without upload. It determines second-moment (D4σ) beam widths from camera images (TIFF/PNG from any camera), fits the caustic with uncertainty per measurement (waist, M²), carries the measured beam through lenses, windows and apertures (paraxial, one wavelength per run) and can back-calculate the source behind a measurement lens, for example a lens imported from a ZMX file. Unreliable values are suppressed with a stated reason. Version 2.2 was released after 95 reference cases with known solutions, 1,904 automated tests and 51 end-to-end tests in the browser. Open source (MIT; image analysis and caustic modules AGPL-3.0, commercial licence available). App: https://modeforge.de/ · Source: https://github.com/Einhornelchexe/ModeForge
+- [RhoCoat](https://rholabs.de/en/#rhocoat): Design software for optical coatings, MCP-enabled so that Claude, Codex or a local model can set up layer stacks, start calculations and explain results. Every number comes from the physics core, never from the language model. Parallel optimisation stays reproducible. Runs on Windows; beta access on request. The related research project is certified as R&D by the German BSFZ.
+- [Kognitives Training (German)](https://rholabs.de/kognitives-training/): Cognitive training software for Windows and Android tablets with 25 exercises for memory, spatial thinking, executive control and attention. One-time purchase, 14-day demo.
+
+## Services
+
+- [Custom solutions](https://rholabs.de/en/#loesungen): Simulation and computation made to measure for optics, photonics, coatings and beam delivery, from a reliable calculation script to a finished application; analysis of camera images, spectra and measurement series into traceable figures; language models and AI-agent interfaces inside existing software, fully local if needed; introducing AI-assisted development with the Agent Worker Bridge, with cost limits and clear approvals.
+- [Research and development](https://rholabs.de/en/#forschung): R&D collaboration; the research work is certified as R&D by the German BSFZ.
+
+## Company
+
+- [Start page](https://rholabs.de/en/) (German: https://rholabs.de/): Overview of all products ("Software. Science. AI.").
+- [Contact](https://rholabs.de/en/#kontakt): Requests by e-mail to info@rholabs.de.
+- [Imprint (German)](https://rholabs.de/impressum/): Rho-Labs, owner Patrick Feix, Wutha-Farnroda, Germany.
+
+## Optional
+
+- [Sources for the training exercises (German)](https://rholabs.de/evidenz/)
+- [Privacy policy (German)](https://rholabs.de/datenschutz/)
+- [Sitemap](https://rholabs.de/sitemap.xml)

@@ -1,0 +1,57 @@
+/* Strukturbild „Ihre KI → Agent Worker Bridge → Worker-Modelle“ (Bridge-Seite und Startseite).
+   Schmal (Spalte im Kopf der Bridge-Seite, Handy): untereinander. Breit (Startseite): nebeneinander.
+   Über Container-Abfrage, damit dieselbe Grafik in beiden Breiten passt. */
+.sg {
+  --sg-ink: #0d1726;
+  --sg-blau: #1645b8;
+  --sg-grau: #556073;
+  --sg-linie: #9aa6b8;
+  --sg-warm: #b4501f;
+  container-type: inline-size;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.sg p { margin: 0; }
+.sg ul { list-style: none; margin: 0; padding: 0; }
+.sg-zeile { display: grid; grid-template-columns: minmax(0, 1fr); }
+.sg-karte { border-radius: 14px; padding: 18px 20px; }
+.sg-label { font-size: 0.8rem; font-weight: 640; letter-spacing: 0.01em; }
+.sg-titel { margin-top: 4px !important; font-size: 1.32rem; font-weight: 680; letter-spacing: -0.01em; line-height: 1.15; }
+.sg-unter { margin-top: 2px !important; font-size: 0.92rem; }
+.sg-fuss { margin-top: 14px !important; font-size: 0.84rem; }
+
+.sg-ki { background: var(--sg-ink); color: #fff; }
+.sg-ki .sg-label, .sg-ki .sg-unter { color: #b8c2d3; }
+.sg-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px !important; }
+.sg-chips li { padding: 5px 11px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 7px; font-size: 0.88rem; font-weight: 560; }
+
+.sg-bridge { background: var(--sg-blau); color: #fff; box-shadow: 0 18px 40px rgba(22, 69, 184, 0.22); }
+.sg-bridge .sg-label, .sg-bridge .sg-unter, .sg-bridge .sg-fuss { color: #d5e0fa; }
+.sg-raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 14px !important; }
+.sg-raster li { padding: 6px 10px; border-radius: 7px; background: #fff; color: var(--sg-ink); font-size: 0.9rem; font-weight: 600; }
+.sg-raster li.sg-bau { background: transparent; color: #fff; border: 1px dashed rgba(255, 255, 255, 0.55); font-weight: 560; }
+.sg-raster small { font-size: 0.76rem; font-weight: 500; color: #d5e0fa; }
+
+.sg-worker { background: #fff; border: 1px solid rgba(13, 23, 38, 0.1); color: var(--sg-ink); }
+.sg-worker .sg-label, .sg-worker .sg-fuss { color: var(--sg-grau); }
+.sg-liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 12px !important; }
+.sg-liste li { display: flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid #f0c9b2; border-radius: 8px; background: #fff8f3; font-size: 0.9rem; font-weight: 600; }
+.sg-i { flex: none; width: 17px; height: 17px; fill: none; stroke: var(--sg-warm); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Pfeil: schmal senkrecht nach unten, breit waagrecht nach rechts */
+.sg-pfeil { position: relative; height: 38px; display: flex; align-items: center; justify-content: center; }
+.sg-pfeil::before { content: ''; position: absolute; left: 50%; top: 4px; bottom: 9px; width: 2px; margin-left: -1px; background: var(--sg-linie); }
+.sg-pfeil::after { content: ''; position: absolute; left: 50%; bottom: 3px; margin-left: -6px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid var(--sg-linie); }
+.sg-pfeil span { position: relative; left: 34px; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.78rem; font-weight: 600; color: var(--sg-grau); }
+
+.sg figcaption { margin-top: 14px; font-size: 0.88rem; color: var(--sg-grau); }
+
+@container (min-width: 860px) {
+  .sg-zeile { grid-template-columns: minmax(0, 0.95fr) 64px minmax(0, 1.3fr) 64px minmax(0, 0.95fr); align-items: center; }
+  .sg-pfeil { height: auto; align-self: stretch; }
+  .sg-pfeil::before { left: 6px; right: 12px; top: 50%; bottom: auto; width: auto; height: 2px; margin: -1px 0 0; }
+  .sg-pfeil::after { left: auto; right: 5px; top: 50%; bottom: auto; margin: -6px 0 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 7px solid var(--sg-linie); border-right: 0; }
+  .sg-pfeil span { left: 0; top: -14px; }
+  .sg-liste { grid-template-columns: minmax(0, 1fr); }
+}

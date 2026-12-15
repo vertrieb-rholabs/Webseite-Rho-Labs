@@ -3,10 +3,15 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import useSpotlight from './hooks/useSpotlight';
+import { SpracheKontext, istZweisprachig, spracheFuerPfad, spracheVonPfad } from './sprache';
 import './styles/site.css';
 
 export default function Layout() {
   const { pathname, hash } = useLocation();
+
+  // Die Adresse bestimmt die Sprache: /en/… englisch, alles andere deutsch.
+  const sprache = istZweisprachig(pathname) ? spracheVonPfad(pathname) : 'de';
+  useEffect(() => spracheFuerPfad(pathname), [pathname]);
 
   useEffect(() => {
     // Mit Sprungmarke (/#forschung, /datenschutz/#pilotprogramm) zum Ziel
@@ -23,9 +28,10 @@ export default function Layout() {
   useSpotlight();
 
   return (
+    <SpracheKontext.Provider value={sprache}>
     <div className="shell">
       <a className="skip-link" href="#inhalt">
-        Zum Inhalt springen
+        {sprache === 'en' ? 'Skip to content' : 'Zum Inhalt springen'}
       </a>
       <div className="grain" aria-hidden="true" />
       <Navbar />
@@ -34,5 +40,6 @@ export default function Layout() {
       </main>
       <Footer />
     </div>
+    </SpracheKontext.Provider>
   );
 }
